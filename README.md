@@ -1,6 +1,97 @@
 # ✈️ Flight Booking System – Microservices Architecture (Spring Boot + MongoDB + Eureka + API Gateway + Config Server)
 ## 📌 Basic Architecture
 
+```
+                                        ┌──────────────────────────┐
+                                        │        USER / UI         │
+                                        │ (Postman / Frontend App) │
+                                        └──────────────┬───────────┘
+                                                       │
+                      (1) Login / Signup               │
+                                                       ▼
+                                        ┌──────────────────────────┐
+                                        │      API GATEWAY         │
+                                        │  (Single Entry Point)    │
+                                        └──────┬─────────┬────────┘
+                                               │         │
+                (Auth Requests)                │         │     (Flight & Booking APIs)
+                                               │         │
+                                               ▼         ▼
+                              ┌────────────────────┐   ┌────────────────────┐
+                              │    AUTH SERVICE    │   │   FLIGHT SERVICE   │
+                              │  /auth/login       │   │  /flight/search    │
+                              │  /auth/signup      │   │  /flight/inventory │
+                              └──────┬─────────────┘   └──────┬─────────────┘
+                                     │                         │
+                                     │ JWT Token               │ MongoDB (flight_db)
+                                     │                         │
+                                     ▼                         ▼
+                             ┌────────────────┐        ┌────────────────────┐
+                             │   User DB      │        │  Flight MongoDB     │
+                             └────────────────┘        └────────────────────┘
+
+                                               ▲
+                                               │
+                    (2) Booking API via Gateway │
+                                               │
+                                               ▼
+                              ┌────────────────────┐
+                              │  BOOKING SERVICE   │
+                              │ /booking/{flightId}│
+                              │ /ticket/{pnr}      │
+                              │ /cancel/{pnr}      │
+                              └──────┬─────────────┘
+                                     │
+                                     │ MongoDB (booking_db)
+                                     ▼
+                             ┌────────────────────┐
+                             │ Booking MongoDB     │
+                             └────────────────────┘
+
+                                     │
+                                     │  (Internal Feign call)
+                                     ▼
+                          ┌────────────────────────────┐
+                          │    FLIGHT SERVICE (again)   │
+                          │ Validate flight, seats       │
+                          └────────────────────────────┘
+
+                                     │
+                                     │ Publish Events to MQ
+                                     ▼
+          ┌────────────────────────────────────────────────────────────┐
+          │                           RABBITMQ                         │
+          │────────────────────────────────────────────────────────────│
+          │  Exchange: booking.exchange                                 │
+          │-------------------------------------------------------------│
+          │  Queue 1: seat-booked-queue         (SeatBookedEvent)       │
+          │  Queue 2: booking-confirmed-queue   (BookingConfirmedEvent) │
+          │  Queue 3: seat-released-queue       (SeatReleasedEvent)     │
+          └────────────────────────────────────────────────────────────┘
+
+                    ▲                         ▲                        ▲
+                    │                         │                        │
+                    │                         │                        │
+        (SeatBookedEvent)          (BookingConfirmedEvent)   (SeatReleasedEvent)
+                    │                         │                        │
+                    │                         │                        │
+                    ▼                         ▼                        ▼
+
+       ┌──────────────────────┐     ┌──────────────────────┐     ┌──────────────────────┐
+       │   FLIGHT SERVICE     │     │   EMAIL SERVICE       │     │   FLIGHT SERVICE     │
+       │ Update Seat Count    │     │ Sends Email Ticket    │     │ Restore Seat Count   │
+       └──────────────────────┘     └──────────────────────┘     └──────────────────────┘
+
+                                               │
+                                               │
+                                 (E-Ticket email sent to user)
+                                               │
+                                               ▼
+                                    ┌────────────────────┐
+                                    │     USER EMAIL      │
+                                    └────────────────────┘
+```
+
 ## 🚀 Features
 ```
    Microservice                  Responsibilities
