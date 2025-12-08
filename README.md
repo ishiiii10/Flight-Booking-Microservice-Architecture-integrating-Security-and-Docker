@@ -1,4 +1,5 @@
 # ✈️ Flight Booking System – Microservices Architecture (Spring Boot + MongoDB + Eureka + API Gateway + Config Server)
+## 📌 Basic Architecture
 
 ## 🚀 Features
 ```
