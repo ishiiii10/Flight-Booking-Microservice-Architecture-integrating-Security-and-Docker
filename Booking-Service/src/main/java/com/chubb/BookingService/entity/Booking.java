@@ -2,6 +2,8 @@ package com.chubb.BookingService.entity;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -49,8 +51,13 @@ public class Booking {
     private Integer seatsBooked;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
     private Booking_Status status;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    
+    @NotBlank(message = "Contact email is required")
+    @Email(message = "Invalid email format")
+    private String contactEmail;
 }
