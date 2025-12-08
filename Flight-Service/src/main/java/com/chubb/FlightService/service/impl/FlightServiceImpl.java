@@ -3,6 +3,7 @@ package com.chubb.FlightService.service.impl;
 import com.chubb.FlightService.dto.CreateFlightRequest;
 import com.chubb.FlightService.dto.CreateFlightResponse;
 import com.chubb.FlightService.dto.FlightSummaryResponse;
+import com.chubb.FlightService.dto.InternalFlightResponse;
 import com.chubb.FlightService.entity.Flight;
 import com.chubb.FlightService.enums.City;
 import com.chubb.FlightService.repository.FlightRepository;
@@ -120,5 +121,26 @@ public class FlightServiceImpl implements FlightService {
                         .build()
                 )
                 .toList();
+    }
+    
+    @Override
+    public InternalFlightResponse getInternalFlightDetails(String flightNumber) {
+
+        Flight flight = flightRepository.findAll().stream()
+                .filter(f -> f.getFlightNumber().equalsIgnoreCase(flightNumber))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Flight not found: " + flightNumber));
+
+        return InternalFlightResponse.builder()
+                .flightNumber(flight.getFlightNumber())
+                .airline(flight.getAirline())
+                .source(flight.getSource())
+                .destination(flight.getDestination())
+                .departureTime(flight.getDepartureTime())
+                .arrivalTime(flight.getArrivalTime())
+                .totalSeats(flight.getTotalSeats())
+                .availableSeats(flight.getAvailableSeats())
+                .price(flight.getPrice())
+                .build();
     }
 }

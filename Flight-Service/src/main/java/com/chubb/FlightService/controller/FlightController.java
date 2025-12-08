@@ -3,6 +3,7 @@ package com.chubb.FlightService.controller;
 import com.chubb.FlightService.dto.CreateFlightRequest;
 import com.chubb.FlightService.dto.CreateFlightResponse;
 import com.chubb.FlightService.dto.FlightSummaryResponse;
+import com.chubb.FlightService.dto.InternalFlightResponse;
 import com.chubb.FlightService.enums.City;
 import com.chubb.FlightService.service.FlightService;
 import jakarta.validation.Valid;
@@ -47,5 +48,14 @@ public class FlightController {
 
         List<FlightSummaryResponse> flights = flightService.searchFlights(source, destination);
         return ResponseEntity.ok(flights);
+    }
+    @GetMapping("/internal/{flightNumber}")
+    public ResponseEntity<InternalFlightResponse> getInternalFlight(
+            @PathVariable String flightNumber) {
+
+        InternalFlightResponse response =
+                flightService.getInternalFlightDetails(flightNumber);
+
+        return ResponseEntity.ok(response);
     }
 }
