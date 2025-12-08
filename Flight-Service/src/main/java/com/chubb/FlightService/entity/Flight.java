@@ -9,6 +9,9 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import com.chubb.FlightService.enums.Airline;
+import com.chubb.FlightService.enums.City;
+
 @Entity
 @Table(name = "flights")
 @Data
@@ -23,12 +26,17 @@ public class Flight {
 
     @Column(nullable = false, unique = true)
     private String flightNumber;
+    
+    @Enumerated(EnumType.STRING)
+    private Airline airline;
 
     @Column(nullable = false)
-    private String source;
+    @Enumerated(EnumType.STRING)
+    private City source;
 
     @Column(nullable = false)
-    private String destination;
+    @Enumerated(EnumType.STRING)
+    private City destination;
 
     @Column(nullable = false)
     private LocalDateTime departureTime;
