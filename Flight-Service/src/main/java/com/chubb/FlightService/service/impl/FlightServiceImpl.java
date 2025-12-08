@@ -4,6 +4,7 @@ import com.chubb.FlightService.dto.CreateFlightRequest;
 import com.chubb.FlightService.dto.CreateFlightResponse;
 import com.chubb.FlightService.dto.FlightSummaryResponse;
 import com.chubb.FlightService.entity.Flight;
+import com.chubb.FlightService.enums.City;
 import com.chubb.FlightService.repository.FlightRepository;
 import com.chubb.FlightService.service.FlightService;
 
@@ -62,6 +63,49 @@ public class FlightServiceImpl implements FlightService {
     public List<FlightSummaryResponse> getAllFlights() {
 
         return flightRepository.findAll()
+                .stream()
+                .map(flight -> FlightSummaryResponse.builder()
+                        .id(flight.getId())
+                        .flightNumber(flight.getFlightNumber())
+                        .airline(flight.getAirline())
+                        .source(flight.getSource())
+                        .destination(flight.getDestination())
+                        .departureTime(flight.getDepartureTime())
+                        .arrivalTime(flight.getArrivalTime())
+                        .price(flight.getPrice())
+                        .availableSeats(flight.getAvailableSeats())
+                        .build()
+                )
+                .toList();
+    }
+    
+    @Override
+    public FlightSummaryResponse getFlightById(Long id) {
+
+        Flight flight = flightRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Flight not found with ID: " + id));
+
+        return FlightSummaryResponse.builder()
+                .id(flight.getId())
+                .flightNumber(flight.getFlightNumber())
+                .airline(flight.getAirline())
+                .source(flight.getSource())
+                .destination(flight.getDestination())
+                .departureTime(flight.getDepartureTime())
+                .arrivalTime(flight.getArrivalTime())
+                .price(flight.getPrice())
+                .availableSeats(flight.getAvailableSeats())
+                .build();
+    }
+    
+    @Override
+    public List<FlightSummaryResponse> searchFlights(City source, City destination) {
+
+        if (source == destination) {
+            throw new IllegalArgumentException("Source and destination cannot be the same");
+        }
+
+        return flightRepository.findBySourceAndDestination(source, destination)
                 .stream()
                 .map(flight -> FlightSummaryResponse.builder()
                         .id(flight.getId())

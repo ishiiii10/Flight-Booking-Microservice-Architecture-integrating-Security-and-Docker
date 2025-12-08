@@ -3,6 +3,7 @@ package com.chubb.FlightService.controller;
 import com.chubb.FlightService.dto.CreateFlightRequest;
 import com.chubb.FlightService.dto.CreateFlightResponse;
 import com.chubb.FlightService.dto.FlightSummaryResponse;
+import com.chubb.FlightService.enums.City;
 import com.chubb.FlightService.service.FlightService;
 import jakarta.validation.Valid;
 
@@ -32,6 +33,19 @@ public class FlightController {
     @GetMapping
     public ResponseEntity<List<FlightSummaryResponse>> getAllFlights() {
         List<FlightSummaryResponse> flights = flightService.getAllFlights();
+        return ResponseEntity.ok(flights);
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<FlightSummaryResponse> getFlightById(@PathVariable Long id) {
+        FlightSummaryResponse response = flightService.getFlightById(id);
+        return ResponseEntity.ok(response);
+    }
+    @GetMapping("/search")
+    public ResponseEntity<List<FlightSummaryResponse>> searchFlights(
+            @RequestParam City source,
+            @RequestParam City destination) {
+
+        List<FlightSummaryResponse> flights = flightService.searchFlights(source, destination);
         return ResponseEntity.ok(flights);
     }
 }
