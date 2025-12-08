@@ -1,13 +1,12 @@
 server:
   port: 8080
 
-jwt:
-  secret: "this_is_a_demo_secret_key_change_it_to_something_longer_123456"
-  expiration-ms: 3600000  # 1 hour
-
 spring:
   application:
     name: api-gateway
+
+  config:
+    import: optional:configserver:http://localhost:8888
 
   cloud:
     gateway:
@@ -24,9 +23,7 @@ spring:
               predicates:
                 - Path=/booking/**
 
-eureka:
-  client:
-    register-with-eureka: true
-    fetch-registry: true
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
+# 🔐 JWT properties used in JwtService (@Value("${jwt.secret}") etc.)
+jwt:
+  secret: this_is_a_demo_secret_key_change_it_to_something_longer_123456
+  expiration-ms: 3600000   # 1 hour
