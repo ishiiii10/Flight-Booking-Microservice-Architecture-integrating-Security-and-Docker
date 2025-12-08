@@ -2,9 +2,13 @@ package com.chubb.FlightService.service.impl;
 
 import com.chubb.FlightService.dto.CreateFlightRequest;
 import com.chubb.FlightService.dto.CreateFlightResponse;
+import com.chubb.FlightService.dto.FlightSummaryResponse;
 import com.chubb.FlightService.entity.Flight;
 import com.chubb.FlightService.repository.FlightRepository;
 import com.chubb.FlightService.service.FlightService;
+
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -52,5 +56,25 @@ public class FlightServiceImpl implements FlightService {
                 .id(saved.getId())
                 .message("Flight created successfully")
                 .build();
+    }
+    
+    @Override
+    public List<FlightSummaryResponse> getAllFlights() {
+
+        return flightRepository.findAll()
+                .stream()
+                .map(flight -> FlightSummaryResponse.builder()
+                        .id(flight.getId())
+                        .flightNumber(flight.getFlightNumber())
+                        .airline(flight.getAirline())
+                        .source(flight.getSource())
+                        .destination(flight.getDestination())
+                        .departureTime(flight.getDepartureTime())
+                        .arrivalTime(flight.getArrivalTime())
+                        .price(flight.getPrice())
+                        .availableSeats(flight.getAvailableSeats())
+                        .build()
+                )
+                .toList();
     }
 }
