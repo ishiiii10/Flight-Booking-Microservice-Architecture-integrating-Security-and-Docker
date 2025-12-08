@@ -1,7 +1,7 @@
 version: "3.9"
 
 services:
-  # 🔹 MySQL database (shared: flight_db, booking_db)
+  # MySQL database (shared: flight_db, booking_db)
   mysql:
     image: mysql:8.0
     container_name: mysql
@@ -15,7 +15,7 @@ services:
     networks:
       - flight-net
 
-  # 🔹 RabbitMQ (message broker + UI)
+  # RabbitMQ (message broker + UI)
   rabbitmq:
     image: rabbitmq:3-management
     container_name: rabbitmq
@@ -28,7 +28,7 @@ services:
     networks:
       - flight-net
 
-  # 🔹 Config Server
+  # Config Server
   config-server:
     build: ./config-server        # <-- change to your config-server folder name
     container_name: config-server
@@ -42,7 +42,7 @@ services:
     networks:
       - flight-net
 
-  # 🔹 Eureka Service Registry
+  # Eureka Service Registry
   eureka-server:
     build: ./service-registry     # <-- change to your eureka/service-registry folder
     container_name: eureka-server
@@ -56,7 +56,7 @@ services:
     networks:
       - flight-net
 
-  # 🔹 Flight Service
+  # Flight Service
   flight-service:
     build: ./flight-service       # <-- change to your FlightService module folder
     container_name: flight-service
@@ -79,7 +79,7 @@ services:
     networks:
       - flight-net
 
-  # 🔹 Booking Service
+  # Booking Service
   booking-service:
     build: ./booking-service      # <-- change to your BookingService module folder
     container_name: booking-service
@@ -102,7 +102,7 @@ services:
     networks:
       - flight-net
 
-  # 🔹 Email Service
+  # Email Service
   email-service:
     build: ./email-service        # <-- change to your EmailService module folder
     container_name: email-service
@@ -121,7 +121,7 @@ services:
     networks:
       - flight-net
 
-  # 🔹 API Gateway
+  # API Gateway
   api-gateway:
     build: ./api-gateway          # <-- change to your API-Gateway module folder
     container_name: api-gateway
