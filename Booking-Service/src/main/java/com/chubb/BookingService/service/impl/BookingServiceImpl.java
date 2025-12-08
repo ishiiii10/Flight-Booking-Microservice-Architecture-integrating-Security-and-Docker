@@ -2,6 +2,8 @@ package com.chubb.BookingService.service.impl;
 
 import lombok.RequiredArgsConstructor;
 
+
+
 import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Service;
@@ -19,12 +21,17 @@ import com.chubb.BookingService.repository.BookingRepository;
 import com.chubb.BookingService.service.BookingService;
 import com.chubb.BookingService.util.PnrGenerator;
 
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+
+
 @Service
 @RequiredArgsConstructor
 public class BookingServiceImpl implements BookingService {
 
     private final BookingRepository bookingRepository;
     private final FlightClient flightClient;
+ // at class level
+    private final RabbitTemplate rabbitTemplate;
 
     @Override
     public CreateBookingResponse createBooking(CreateBookingRequest request) {
@@ -71,6 +78,8 @@ public class BookingServiceImpl implements BookingService {
 
         // 6. Save to DB
         bookingRepository.save(booking);
+        
+        
 
         // 7. Return minimal response
         return CreateBookingResponse.builder()

@@ -1,11 +1,13 @@
 server:
   port: 8080
 
+jwt:
+  secret: "this_is_a_demo_secret_key_change_it_to_something_longer_123456"
+  expiration-ms: 3600000  # 1 hour
+
 spring:
   application:
     name: api-gateway
-
-  
 
   cloud:
     gateway:
@@ -21,7 +23,7 @@ spring:
               uri: http://localhost:8082
               predicates:
                 - Path=/booking/**
-              
+
 eureka:
   client:
     register-with-eureka: true
