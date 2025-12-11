@@ -23,11 +23,11 @@
                               │  /auth/signup      │   │  /flight/inventory │
                               └──────┬─────────────┘   └──────┬─────────────┘
                                      │                         │
-                                     │ JWT Token               │ MongoDB (flight_db)
+                                     │ JWT Token               │ MySql (flight_db)
                                      │                         │
                                      ▼                         ▼
                              ┌────────────────┐        ┌────────────────────┐
-                             │   User DB      │        │  Flight MongoDB     │
+                             │   User DB      │        │  Flight DB         │
                              └────────────────┘        └────────────────────┘
 
                                                ▲
@@ -42,18 +42,18 @@
                               │ /cancel/{pnr}      │
                               └──────┬─────────────┘
                                      │
-                                     │ MongoDB (booking_db)
+                                     │ MySql (booking_db)
                                      ▼
                              ┌────────────────────┐
-                             │ Booking MongoDB     │
+                             │ Booking DB         │
                              └────────────────────┘
 
                                      │
                                      │  (Internal Feign call)
                                      ▼
                           ┌────────────────────────────┐
-                          │    FLIGHT SERVICE (again)   │
-                          │ Validate flight, seats       │
+                          │    FLIGHT SERVICE (again)  │
+                          │ Validate flight, seats     │
                           └────────────────────────────┘
 
                                      │
